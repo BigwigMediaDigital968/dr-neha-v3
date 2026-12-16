@@ -9,6 +9,7 @@ import {
   Process,
   Refer,
   Academics,
+  Testimonials,
   Tips,
   Faq,
   Book,
@@ -36,6 +37,7 @@ export default function Home() {
         <Process />
         <Refer />
         <Academics />
+        <Testimonials />
         <Tips />
         <Faq />
         <Book />

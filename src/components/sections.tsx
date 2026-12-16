@@ -26,7 +26,7 @@ import {
   YouTubeIcon,
   FacebookIcon,
 } from "@/components/ui";
-import { AppointmentForm, MapEmbed } from "@/components/client";
+import { AppointmentForm, MapEmbed, TestimonialCarousel } from "@/components/client";
 import { site, links } from "@/data/site";
 import * as c from "@/data/content";
 
@@ -460,6 +460,26 @@ export function Academics() {
               <Button href={site.googleReviewsUrl} external arrow>Read reviews</Button>
             </div>
           </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────────────────────── Testimonials (carousel; consented, experience only) ───────────────────────── */
+export function Testimonials() {
+  return (
+    <section id="reviews" aria-labelledby="rev-title" className="pb-16 md:pb-24">
+      <Container>
+        <div className="reveal mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <Tag>Patient experiences</Tag>
+            <H2 id="rev-title" className="mt-4">What patients and families say</H2>
+          </div>
+          <p className="max-w-sm text-muted">In their own words, about what the care felt like.</p>
+        </div>
+        <div className="reveal">
+          <TestimonialCarousel />
         </div>
       </Container>
     </section>
