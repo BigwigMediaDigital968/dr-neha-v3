@@ -94,8 +94,8 @@ export function Hero() {
           <img
             src="/images/hero-doctor.webp"
             alt={`${site.name}, infectious diseases specialist`}
-            width={900}
-            height={1337}
+            width={697}
+            height={1040}
             fetchPriority="high"
             className="relative z-10 mx-auto block h-auto w-[86%] drop-shadow-[0_30px_40px_rgb(6_41_32/0.45)]"
           />
