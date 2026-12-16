@@ -86,23 +86,19 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[500px] self-end lg:col-span-6">
-          {/* Arch backdrop the cut-out portrait stands in */}
-          <div
-            className="absolute inset-x-[6%] bottom-0 h-[82%] rounded-t-full bg-linear-to-b from-mint-300 via-forest-600 to-forest-700"
-            aria-hidden
-          />
-          <div className="absolute inset-x-[6%] bottom-0 h-[82%] rounded-t-full ring-1 ring-white/25 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden />
-          <div className="absolute inset-x-[1%] bottom-0 h-[88%] rounded-t-full border border-dashed border-white/15" aria-hidden />
-
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero-doctor.webp"
-            alt={`${site.name}, infectious diseases specialist`}
-            width={697}
-            height={1040}
-            fetchPriority="high"
-            className="relative z-10 mx-auto block h-auto w-[86%] drop-shadow-[0_30px_40px_rgb(6_41_32/0.45)]"
-          />
+          {/* Portrait photo framed in the arch */}
+          <div className="absolute inset-x-[1%] bottom-0 h-[96%] rounded-t-full border border-dashed border-white/15" aria-hidden />
+          <div className="relative mx-auto aspect-[4/5] w-[88%] overflow-hidden rounded-t-full bg-mint-300 shadow-[0_30px_60px_-20px_rgb(6_41_32/0.6)] ring-4 ring-mint-300/30">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dr-neha-portrait-steth.webp"
+              alt={`${site.name}, infectious diseases specialist`}
+              width={1024}
+              height={1280}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover object-[50%_30%]"
+            />
+          </div>
 
           {/* circle inset, as in the reference */}
           <Photo
@@ -306,8 +302,9 @@ export function About() {
           <div className="reveal relative pb-10 pr-10">
             <Photo
               src={site.portraitAbout ?? "/images/about-care.jpg"}
-              alt="Hands held in care"
-              className="aspect-[5/4] rounded-[32px]"
+              alt={`Portrait of ${site.name}`}
+              className="aspect-[4/5] rounded-[32px]"
+              imgClassName="object-[50%_25%]"
             />
             <Photo
               src="/images/bedside-consult.jpg"
@@ -383,16 +380,15 @@ export function KnowDoctor() {
     <section id="know" aria-labelledby="know-title" className="py-16 md:py-24">
       <Container className="grid items-start gap-5 lg:grid-cols-12">
         <aside className="reveal overflow-hidden rounded-[32px] bg-forest-900 text-white lg:sticky lg:top-24 lg:col-span-4">
-          <div className="relative h-64 overflow-hidden">
-            <div className="absolute inset-x-[16%] bottom-0 h-[80%] rounded-t-full bg-linear-to-b from-mint-300 via-forest-600 to-forest-700" aria-hidden />
+          <div className="relative h-80 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-doctor.webp"
-              alt=""
-              width={697}
-              height={1040}
+              src="/images/dr-neha-portrait-steth.webp"
+              alt={`Portrait of ${site.name}`}
+              width={1024}
+              height={1280}
               loading="lazy"
-              className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom"
+              className="absolute inset-0 size-full object-cover object-[50%_22%]"
             />
           </div>
           <div className="p-7">

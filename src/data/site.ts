@@ -40,7 +40,7 @@ export const site = {
   // Current images are faceless Unsplash stock (free licence) so no stranger is
   // presented as her. Set to null to fall back to the "NRP" monogram frame.
   portraitHero: "/images/hero-specialist.jpg" as string | null,
-  portraitAbout: "/images/about-care.jpg" as string | null,
+  portraitAbout: "/images/dr-neha-portrait.webp" as string | null, // real portrait (Dec 2026 shoot)
 };
 
 const waText = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
