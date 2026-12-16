@@ -10,9 +10,9 @@ import {
   Mail,
   Phone,
   Plus,
-  Star,
   AlertCircle,
   Microscope,
+  Mic,
 } from "lucide-react";
 import {
   Button,
@@ -447,17 +447,39 @@ export function Academics() {
                 </span>
               </div>
             ))}
-            <div className="reveal flex flex-col justify-between gap-6 rounded-[28px] bg-mint-100 p-6 sm:col-span-3 sm:flex-row sm:items-center md:p-8">
-              <div>
-                <div className="flex gap-1 text-[#e8a317]" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, k) => (
-                    <Star key={k} className="size-4.5 fill-current" />
-                  ))}
+            {/* Speaking & media invitation: academic visibility, podcasts, outbreak commentary (MOM Q16, Q21) */}
+            <div className="reveal relative overflow-hidden rounded-[28px] bg-linear-to-br from-mint-100 via-mint-50 to-sky-100 p-6 sm:col-span-3 md:p-8">
+              <Mic
+                className="pointer-events-none absolute -bottom-6 -right-4 size-40 rotate-12 text-forest-700/[0.07]"
+                strokeWidth={1.25}
+                aria-hidden
+              />
+              <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                <div className="max-w-xl">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-forest-700">
+                    <Mic className="size-4" aria-hidden /> Talks · Podcasts · Media
+                  </p>
+                  <p className="display mt-3 text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold leading-tight">
+                    Invite Dr. Neha to speak on infections
+                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Speaking topics">
+                    {["Antimicrobial resistance", "Sepsis", "Prolonged fever (PUO)", "TB & HIV", "Low-immunity infections", "Outbreak updates"].map(
+                      (topic) => (
+                        <li key={topic} className="rounded-full bg-white/80 px-3 py-1.5 text-[13px] font-medium text-ink ring-1 ring-forest-700/10">
+                          {topic}
+                        </li>
+                      ),
+                    )}
+                  </ul>
                 </div>
-                <p className="display mt-3 text-xl font-semibold">Read what patients and families say</p>
-                <p className="mt-1 text-sm text-muted">Unedited reviews, in their own words, on Google.</p>
+                <Button
+                  href={`${links.mail}?subject=${encodeURIComponent("Speaking / media invitation")}`}
+                  className="shrink-0"
+                  arrow
+                >
+                  Invite to speak
+                </Button>
               </div>
-              <Button href={site.googleReviewsUrl} external arrow>Read reviews</Button>
             </div>
           </div>
         </div>

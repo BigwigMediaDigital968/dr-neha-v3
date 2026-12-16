@@ -387,7 +387,7 @@ export function TestimonialCarousel() {
             tabIndex={0}
             aria-roledescription="carousel"
             aria-label="Patient reviews"
-            className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline-offset-[-4px] [&::-webkit-scrollbar]:hidden"
+            className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline-offset-[-4px] [&::-webkit-scrollbar]:hidden"
           >
             {t.items.map((item, i) => (
               <li
