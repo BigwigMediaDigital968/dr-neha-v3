@@ -13,6 +13,9 @@ import {
   AlertCircle,
   Microscope,
   Mic,
+  ShieldCheck,
+  FileText,
+  BadgeCheck,
 } from "lucide-react";
 import {
   Button,
@@ -26,7 +29,8 @@ import {
   YouTubeIcon,
   FacebookIcon,
 } from "@/components/ui";
-import { AppointmentForm, MapEmbed, TestimonialCarousel } from "@/components/client";
+import { AppointmentForm, KnowTabs, MapEmbed, TestimonialCarousel } from "@/components/client";
+import { profile } from "@/data/profile";
 import { site, links } from "@/data/site";
 import * as c from "@/data/content";
 
@@ -325,22 +329,129 @@ export function About() {
           </div>
         </div>
 
-        {/* "Why patients trust" block from the reference */}
-        <div className="reveal mt-20 grid gap-10 border-t border-line pt-14 lg:grid-cols-2">
-          <div>
-            <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold">Training & role</h3>
-            <p className="mt-4 max-w-md leading-relaxed text-muted">
-              Trained at AIIMS in one of India&apos;s first DM programmes in Infectious Diseases. Today she manages infections from the OPD to the ICU.
-            </p>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────────────────────── Adult vaccination promo (links to its own landing page) ───────────────────────── */
+export function VaxPromo() {
+  const chips = ["Flu", "Pneumonia", "Shingles", "Hepatitis B", "HPV", "Tdap", "Travel"];
+  return (
+    <section aria-labelledby="vaxp-title" className="pb-16 md:pb-24">
+      <Container>
+        <div className="reveal relative overflow-hidden rounded-[32px] bg-linear-to-br from-forest-800 via-forest-900 to-forest-950 text-white">
+          <div className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-sky-600/25 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-32 left-1/3 size-[360px] rounded-full bg-mint-300/15 blur-3xl" aria-hidden />
+          <ShieldCheck className="pointer-events-none absolute -bottom-10 right-6 size-64 text-white/[0.05]" strokeWidth={1} aria-hidden />
+          <div className="relative grid items-center gap-10 px-6 py-12 md:px-12 md:py-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Tag dark>Adult Vaccination Programme</Tag>
+              <h2 id="vaxp-title" className="display mt-4 text-[clamp(2rem,4.2vw,3.25rem)] font-semibold">
+                Vaccines aren&apos;t only <span className="text-mint-300">for children.</span>
+              </h2>
+              <p className="mt-5 max-w-[54ch] leading-relaxed text-white/75 md:text-[17px]">
+                A personal vaccination plan for adults, based on your age, health, work and travel. Especially useful if you are over 50, have diabetes or a chronic illness, have low immunity, or are planning a pregnancy or travel.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/adult-vaccination/" variant="mint" arrow>
+                  Explore the programme
+                </Button>
+                <Button href={links.vaccination} variant="ghost" external>
+                  <WhatsAppIcon className="size-5" /> Ask on WhatsApp
+                </Button>
+              </div>
+            </div>
+            <ul className="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end" aria-label="Vaccines covered">
+              {chips.map((ch) => (
+                <li key={ch} className="glass-dark rounded-xl px-4 py-2.5 text-[15px] font-medium">
+                  {ch}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="space-y-3">
-            {c.about.timeline.map((t) => (
-              <li key={t.k} className="flex items-center gap-4 rounded-2xl border border-line p-4">
-                <span className="display grid size-12 shrink-0 place-items-center rounded-xl bg-forest-700 text-sm font-semibold text-white">{t.k}</span>
-                <span className="text-[15px] leading-snug">{t.v}</span>
-              </li>
-            ))}
-          </ul>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────────────────────── Know your doctor (academics, CV, awards, publications) ───────────────────────── */
+export function KnowDoctor() {
+  const cvHref = profile.cvUrl ?? `${links.mail}?subject=${encodeURIComponent("Request for CV")}`;
+  return (
+    <section id="know" aria-labelledby="know-title" className="py-16 md:py-24">
+      <Container className="grid items-start gap-5 lg:grid-cols-12">
+        <aside className="reveal overflow-hidden rounded-[32px] bg-forest-900 text-white lg:sticky lg:top-24 lg:col-span-4">
+          <div className="relative h-64 overflow-hidden">
+            <div className="absolute inset-x-[16%] bottom-0 h-[80%] rounded-t-full bg-linear-to-b from-mint-300 via-forest-600 to-forest-700" aria-hidden />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-doctor.webp"
+              alt=""
+              width={697}
+              height={1040}
+              loading="lazy"
+              className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom"
+            />
+          </div>
+          <div className="p-7">
+            <p className="display text-2xl font-semibold">{site.name}</p>
+            <p className="mt-1 text-sm text-white/70">{site.role}, {site.hospitalShort}</p>
+            <ul className="mt-6 grid grid-cols-3 gap-2">
+              {profile.highlights.map((h) => (
+                <li key={h.value} className="rounded-xl bg-white/[0.07] p-3">
+                  <span className="display block text-xl font-semibold text-mint-300">{h.value}</span>
+                  <span className="mt-1 block text-[11px] leading-snug text-white/65">{h.label}</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-6 space-y-3 text-sm">
+              <div className="flex gap-3">
+                <dt><BadgeCheck className="mt-0.5 size-4 text-mint-300" aria-label="Registration" /></dt>
+                <dd className="text-white/80">{profile.registration}</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt><Languages className="mt-0.5 size-4 text-mint-300" aria-label="Languages" /></dt>
+                <dd className="text-white/80">{profile.languages}</dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-mint-300">Memberships</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-white/80">
+              {profile.memberships.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-2">
+              <Button href={cvHref} variant="mint" external={!!profile.cvUrl}>
+                <FileText className="size-4" aria-hidden /> {profile.cvUrl ? "Download CV" : "Request CV"}
+              </Button>
+              <Button href={site.social.linkedin} variant="ghost" external>
+                <LinkedInIcon className="size-4" /> LinkedIn
+              </Button>
+            </div>
+          </div>
+        </aside>
+
+        <div className="min-w-0 lg:col-span-8 lg:pl-6">
+          <div className="reveal">
+            <Tag>{profile.eyebrow}</Tag>
+            <H2 id="know-title" className="mt-4">{profile.title}</H2>
+            <p className="mt-5 max-w-[60ch] leading-relaxed text-muted md:text-[17px]">{profile.intro}</p>
+          </div>
+          <div className="reveal mt-10">
+            <KnowTabs />
+          </div>
+          <div className="reveal mt-5 rounded-[28px] bg-linear-to-br from-mint-100 via-mint-50 to-sky-100 p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-700">Academic interests</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {profile.interests.map((it) => (
+                <li key={it} className="rounded-full bg-white/80 px-3.5 py-1.5 text-[13px] font-medium text-ink ring-1 ring-forest-700/10">
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>
@@ -656,9 +767,9 @@ export function Footer() {
             </ul>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">
-            <p className="text-sm font-semibold text-white">On this page</p>
+            <p className="text-sm font-semibold text-white">Explore</p>
             <ul className="mt-4 space-y-2.5 text-[15px]">
-              {[...c.nav, { label: "Book a consultation", href: "#book" }].map((n) => (
+              {[...c.nav, { label: "Book a consultation", href: "/#book" }, { label: "Privacy notice", href: "/privacy/" }].map((n) => (
                 <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>
               ))}
             </ul>

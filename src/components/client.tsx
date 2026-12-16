@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type SVGProps } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type SVGProps } from "react";
 import clsx from "clsx";
+import Link from "next/link";
 import { Menu, X, Phone, CalendarCheck, MapPin, ArrowUpRight, ArrowLeft, ArrowRight, Star, ShieldCheck } from "lucide-react";
 import { nav, testimonials } from "@/data/content";
+import { profile } from "@/data/profile";
 import { site, links } from "@/data/site";
 import { WhatsAppIcon } from "@/components/ui";
 
@@ -29,7 +31,7 @@ export function RevealObserver() {
 }
 
 /** Floating glass nav: dark material over the hero, light material over content. */
-export function Header() {
+export function Header({ bookHref = "/#book" }: { bookHref?: string }) {
   const [light, setLight] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -59,7 +61,7 @@ export function Header() {
           light ? "glass text-ink" : "glass-dark text-white",
         )}
       >
-        <a href="#top" className="press flex items-center gap-3 rounded-xl" aria-label={`${site.name}, home`}>
+        <Link href="/" className="press flex items-center gap-3 rounded-xl" aria-label={`${site.name}, home`}>
           <span className="grid size-10 place-items-center rounded-xl bg-mint-300 text-forest-950">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <circle cx="12" cy="12" r="4.5" />
@@ -72,9 +74,9 @@ export function Header() {
               Infectious Diseases
             </span>
           </span>
-        </a>
+        </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
+        <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-1 text-[14.5px] font-medium">
             {nav.map((n) => (
               <li key={n.href}>
@@ -94,7 +96,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#book"
+            href={bookHref}
             className={clsx(
               "press hidden min-h-12 items-center gap-2 rounded-xl px-5 text-[15px] font-semibold sm:inline-flex",
               light ? "bg-forest-700 text-white hover:bg-forest-800" : "bg-mint-300 text-forest-950 hover:bg-mint-200",
@@ -105,7 +107,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className={clsx("press grid size-12 place-items-center rounded-xl lg:hidden", light ? "bg-mint-50" : "bg-white/10")}
+            className={clsx("press grid size-12 place-items-center rounded-xl xl:hidden", light ? "bg-mint-50" : "bg-white/10")}
             aria-label="Open menu"
             aria-expanded={open}
           >
@@ -117,7 +119,7 @@ export function Header() {
       {/* Mobile sheet: dims the page, slides down from the nav (same path in and out). */}
       <div
         className={clsx(
-          "fixed inset-0 z-50 bg-forest-950/40 transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-50 bg-forest-950/40 transition-opacity duration-300 xl:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => setOpen(false)}
@@ -128,7 +130,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-x-3 top-3 z-50 origin-top rounded-3xl bg-white p-3 text-ink shadow-2xl lg:hidden"
+        className="fixed inset-x-3 top-3 z-50 origin-top rounded-3xl bg-white p-3 text-ink shadow-2xl xl:hidden"
       >
         <div className="flex items-center justify-between pl-3">
           <span className="display text-[16px] font-semibold">{site.name}</span>
@@ -146,7 +148,7 @@ export function Header() {
           ))}
         </ul>
         <a
-          href="#book"
+          href={bookHref}
           onClick={() => setOpen(false)}
           className="press mt-2 flex min-h-14 items-center justify-center rounded-2xl bg-forest-700 text-base font-semibold text-white"
         >
@@ -157,7 +159,7 @@ export function Header() {
   );
 }
 
-export function MobileCtaBar() {
+export function MobileCtaBar({ bookHref = "/#book", whatsappHref = links.whatsapp }: { bookHref?: string; whatsappHref?: string }) {
   const [hide, setHide] = useState(false);
   useEffect(() => {
     const target = document.getElementById("book");
@@ -181,11 +183,11 @@ export function MobileCtaBar() {
           <Phone className="size-4.5" aria-hidden />
           Call
         </a>
-        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className={clsx(item, "text-ink")}>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={clsx(item, "text-ink")}>
           <WhatsAppIcon className="size-4.5 text-[#1da851]" />
           WhatsApp
         </a>
-        <a href="#book" className={clsx(item, "bg-forest-700 text-white")}>
+        <a href={bookHref} className={clsx(item, "bg-forest-700 text-white")}>
           <CalendarCheck className="size-4.5" aria-hidden />
           Book
         </a>
@@ -195,19 +197,23 @@ export function MobileCtaBar() {
 }
 
 /** Static-site form: composes a WhatsApp or email message, no backend required. */
-export function AppointmentForm() {
+export function AppointmentForm({ kind = "general" }: { kind?: "general" | "vaccination" }) {
+  const vaccination = kind === "vaccination";
   const [error, setError] = useState("");
 
   function compose(form: HTMLFormElement) {
     const d = new FormData(form);
     return [
-      `Hello, I would like to book a consultation with ${site.name}.`,
+      vaccination
+        ? `Hello, I would like to book an adult vaccination consultation with ${site.name}.`
+        : `Hello, I would like to book a consultation with ${site.name}.`,
       `Name: ${d.get("name")}`,
       `Phone: ${d.get("phone")}`,
       d.get("age") ? `Patient age: ${d.get("age")}` : "",
       `Visit type: ${d.get("mode")}`,
       d.get("date") ? `Preferred date: ${d.get("date")}` : "",
-      d.get("concern") ? `Concern: ${d.get("concern")}` : "",
+      d.get("concern") ? `${vaccination ? "Vaccines / notes" : "Concern"}: ${d.get("concern")}` : "",
+      d.get("reminders") ? "Please send me reminders for my next dose." : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -222,7 +228,7 @@ export function AppointmentForm() {
     const msg = compose(form);
     if (via === "whatsapp") window.open(links.buildWhatsapp(msg), "_blank", "noopener");
     else
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Appointment request")}&body=${encodeURIComponent(msg)}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(vaccination ? "Adult vaccination appointment" : "Appointment request")}&body=${encodeURIComponent(msg)}`;
   }
 
   const field =
@@ -257,7 +263,7 @@ export function AppointmentForm() {
       <fieldset className="sm:col-span-2">
         <legend className={label}>Visit type</legend>
         <div className="flex flex-wrap gap-2">
-          {["OPD visit", "In-patient / ICU consult", "Video follow-up"].map((m, i) => (
+          {(vaccination ? ["Vaccination consultation", "Travel vaccines", "Family / group"] : ["OPD visit", "In-patient / ICU consult", "Video follow-up"]).map((m, i) => (
             <label key={m} className="cursor-pointer">
               <input type="radio" name="mode" value={m} defaultChecked={i === 0} className="peer sr-only" />
               <span className="press inline-block rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium peer-checked:border-forest-700 peer-checked:bg-forest-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-forest-600">
@@ -268,13 +274,23 @@ export function AppointmentForm() {
         </div>
       </fieldset>
       <div className="sm:col-span-2">
-        <label htmlFor="f-concern" className={label}>Concern <span className="font-normal text-muted">(optional)</span></label>
-        <textarea id="f-concern" name="concern" rows={3} className={field} placeholder="e.g. fever for 3 weeks" />
+        <label htmlFor="f-concern" className={label}>{vaccination ? "Vaccines you're asking about" : "Concern"} <span className="font-normal text-muted">(optional)</span></label>
+        <textarea id="f-concern" name="concern" rows={3} className={field} placeholder={vaccination ? "e.g. flu and pneumonia vaccine for my father" : "e.g. fever for 3 weeks"} />
       </div>
       <label className="flex cursor-pointer items-start gap-3 text-sm text-muted sm:col-span-2">
         <input type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-forest-700" />
-        <span>I agree to be contacted about my appointment. My details are used only for this request.</span>
+        <span>
+          I have read the{" "}
+          <a href="/privacy/" className="font-semibold text-forest-700 underline underline-offset-2">privacy notice</a> and agree that my details are used only to
+          arrange this appointment. I can withdraw this consent at any time.
+        </span>
       </label>
+      {vaccination && (
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-muted sm:col-span-2">
+          <input type="checkbox" name="reminders" value="yes" className="mt-0.5 size-5 shrink-0 accent-forest-700" />
+          <span>Optional: remind me on WhatsApp when my next dose is due.</span>
+        </label>
+      )}
       {error && <p className="text-sm font-medium text-[#b4231f] sm:col-span-2" role="alert">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <button type="submit" className="press inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl bg-forest-700 px-6 text-[15px] font-semibold text-white hover:bg-forest-800">
@@ -487,6 +503,75 @@ export function MapEmbed() {
           </span>
         </button>
       )}
+    </div>
+  );
+}
+
+/**
+ * "Know your doctor" record: ARIA tabs (arrow keys move between tabs), one list per tab.
+ * Tabs with no entries are hidden, so the section shrinks gracefully as the CV fills in.
+ */
+export function KnowTabs() {
+  const tabs = profile.tabs.filter((t) => t.entries.length > 0);
+  const [active, setActive] = useState(tabs[0]?.id);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKey = (e: ReactKeyboardEvent, i: number) => {
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = (i + dir + tabs.length) % tabs.length;
+    setActive(tabs[next].id);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div className="rounded-[28px] bg-white p-3 shadow-[var(--shadow-card)] md:p-4">
+      <div role="tablist" aria-label="Dr. Neha's record" className="flex gap-1.5 overflow-x-auto rounded-2xl bg-canvas p-1.5 [scrollbar-width:none]">
+        {tabs.map((t, i) => (
+          <button
+            key={t.id}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            role="tab"
+            type="button"
+            id={`tab-${t.id}`}
+            aria-selected={active === t.id}
+            aria-controls={`panel-${t.id}`}
+            tabIndex={active === t.id ? 0 : -1}
+            onClick={() => setActive(t.id)}
+            onKeyDown={(e) => onKey(e, i)}
+            className={clsx(
+              "press min-h-11 shrink-0 cursor-pointer rounded-xl px-4 text-sm font-semibold transition-colors duration-200 md:px-5",
+              active === t.id ? "bg-forest-700 text-white" : "text-muted hover:text-ink",
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={active !== t.id} className="px-3 pt-4 md:px-5">
+          <ol>
+            {t.entries.map((e, i) => (
+              <li key={i} className="grid gap-1 border-b border-line py-5 last:border-0 sm:grid-cols-[120px_1fr] sm:gap-6">
+                <span className="text-sm font-semibold tabular-nums text-forest-700">{e.year}</span>
+                <span>
+                  <span className="display block text-[19px] font-semibold leading-snug text-ink">
+                    {e.href ? (
+                      <a href={e.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{e.title}</a>
+                    ) : (
+                      e.title
+                    )}
+                  </span>
+                  {e.meta && <span className="mt-1 block text-[15px] text-muted">{e.meta}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </div>
   );
 }
